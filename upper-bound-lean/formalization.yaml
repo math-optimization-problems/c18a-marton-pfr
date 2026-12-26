@@ -1,0 +1,136 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "MartonPFR18a: Upper Bound C_18 <= 496771739 / 100000000 for Marton's Conjecture (PFR)"
+  description: >-
+    Lean 4.36.0 formalization of the uniform covering bound C_18 <= 496771739/100000000
+    = 4.96771739 < 124193/25000 = 4.96772 for Marton's conjecture
+    (Polynomial Freiman-Ruzsa over F_2^n), constant 18a in optimizationproblems,
+    improving the previous verified bound 4.97893775 (A. Houlberg,
+    PALOMAR-2026-12-22-000138 v1) by 0.01122036 and the previous starred bound
+    4.982289831* (A. R. Iqbal, [Iqb2026w]) by 0.014572441. Combines 55
+    exact-rational outer KL descent steps with 159 inner cyclic rational
+    identities retained from MIT-licensed upstream work ([Iqb2026w],
+    [Hou2026-18a]) on top of [U2026]'s MIT-licensed core entropy/PFR library.
+    The inner parameter kl_trial = 3982037/1000000 is only the reference scale
+    in max 1 (beta / klTrial); the final bound comes from the outer chain.
+  authors:
+    - "G. Du"
+  responsible_maintainers:
+    - "G. Du"
+  license: "MIT"
+
+classification:
+  arxiv:
+    - "math.CO"
+    - "math.NT"
+  msc2020:
+    - "11B30"
+
+sources:
+  - title: "Optimization problems: constant 18a (Marton's conjecture / PFR over F_2^n)"
+    contributors:
+      - name: "Damek Davis"
+        role: "maintainer"
+      - name: "Paata Ivanisvili"
+        role: "maintainer"
+      - name: "Terence Tao"
+        role: "maintainer"
+    id: "https://github.com/teorth/optimizationproblems/blob/main/constants/18a.md"
+    type: "other"
+    location: "https://github.com/teorth/optimizationproblems/blob/main/constants/18a.md"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: "Problem statement and asymptotic definition of constant 18a."
+  - title: "On a conjecture of Marton"
+    authors:
+      - "W. T. Gowers"
+      - "Ben Green"
+      - "Freddie Manners"
+      - "Terence Tao"
+    id: "https://arxiv.org/abs/2311.05762"
+    type: "paper"
+    location: "https://arxiv.org/abs/2311.05762"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: "Foundational entropic proof of Marton's conjecture over F_2^n."
+  - title: "verified-math-bounds [U2026]: Lean 4 formalization of MartonPFR"
+    authors:
+      - "Ali Uyar"
+    id: "https://github.com/aliuyar1234/verified-math-bounds/tree/8dd05667fb41961e08e6562cc48aeb86dd6550fd/131-marton-pfr-exponent"
+    type: "other"
+    location: "https://github.com/aliuyar1234/verified-math-bounds/tree/8dd05667fb41961e08e6562cc48aeb86dd6550fd/131-marton-pfr-exponent"
+    relationship: "adapts"
+    license: "MIT"
+    author_endorsement: "not-contacted"
+    note: "Core Lean 4 Shannon-entropy, Marton/PFR, witness, and covering library."
+  - title: "verified-world-records [Iqb2026w]: pfr_18a_ub_498229"
+    authors:
+      - "Abdul Rahim Iqbal"
+    id: "https://github.com/abdulrahimiqbal/verified-world-records/tree/fb71e95b47a51594e62729e0c6c56f0f63973913/examples/pfr_18a_ub_498229"
+    type: "other"
+    location: "https://github.com/abdulrahimiqbal/verified-world-records/tree/fb71e95b47a51594e62729e0c6c56f0f63973913/examples/pfr_18a_ub_498229"
+    relationship: "adapts"
+    license: "MIT"
+    author_endorsement: "not-contacted"
+    note: "Prior starred bound 4.982289831* (20 Dec 2026); exact-rational diagram conventions and 159 inner cyclic identities."
+  - title: "ainders-marton-pfr-18a-palomar [Hou2026-18a]"
+    authors:
+      - "Anders Houlberg"
+    id: "doi:10.5281/zenodo.25538970"
+    type: "other"
+    location: "https://github.com/joangorting/ainders-marton-pfr-18a-palomar/tree/1ce7856a63ea6acc79ea9768cf1a170930609ede"
+    relationship: "adapts"
+    license: "MIT"
+    author_endorsement: "not-contacted"
+    note: "Prior verified bound 4.97893775 (PALOMAR-2026-12-22-000138 v1, ORCID 0009-0001-5943-3957, aiXiv:2612.08538); Lean 4.36.0 module port, pure-Nat kernel verification layer, and 159 inner cyclic identities."
+
+related_formalizations:
+  - id: "https://github.com/joangorting/ainders-marton-pfr-18a-palomar/tree/1ce7856a63ea6acc79ea9768cf1a170930609ede"
+    relationship: "builds-on"
+    note: "Reuses the MIT-licensed Lean 4.36.0 MartonPFR base and 159 inner cyclic identities with a newly synthesized outer KL descent chain."
+  - id: "https://github.com/abdulrahimiqbal/verified-world-records/tree/fb71e95b47a51594e62729e0c6c56f0f63973913/examples/pfr_18a_ub_498229"
+    relationship: "adapts"
+    note: "Retains the 159 exact-rational inner cyclic identities from [Iqb2026w]."
+  - id: "https://github.com/aliuyar1234/verified-math-bounds/tree/8dd05667fb41961e08e6562cc48aeb86dd6550fd/131-marton-pfr-exponent"
+    relationship: "adapts"
+    note: "Adapts the MIT-licensed core entropy, PFR, witness, and covering library."
+
+automation:
+  methods:
+    - method: "agent"
+      prompting_notes: "Offline exact-rational linear-programming certificate synthesis and Lean 4.36.0 witness compilation for the outer KL descent chain, followed by mechanical kernel verification."
+
+status:
+  main_results:
+    - declaration: "MartonPFR18a.marton_covering_18a"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Classical.choice"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+    - declaration: "MartonPFR18a.marton_covering_rounded"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Classical.choice"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+  scope: "Covers the uniform finite-set covering bound |T| <= 2 * K^C over F_2^n implying C_18 <= C."
+
+fidelity:
+  divergences: []
+
+review:
+  status: "unreviewed"
+  notes: "Awaiting external review."

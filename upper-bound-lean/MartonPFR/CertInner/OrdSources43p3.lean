@@ -1,0 +1,16 @@
+module
+
+public import MartonPFR.CertInner.OrdSources43Data
+
+import MartonPFR.CertInner.FastCheck
+import MartonPFR.CertInner.OrdSources58
+
+@[expose] public section
+
+namespace MartonPFR.CertInner
+open MartonPFR.Certificate
+
+def ordSrc433 : OrdinarySource := .rule 146 0 (.cyclic ⟨(.split ⟨_ordsources43_h44,#[3],_ordsources43_h45,_ordsources43_h46,#[[143]],_ordsources43_h47,_ordsources43_h48⟩ 89202980794122492566142873090593446023921660 (.column 471 0 false ⟨146,_ordsources43_h44,_ordsources43_h49,_ordsources43_h50,_ordsources43_h50,_ordsources43_h46,_ordsources43_h46⟩) (.column 9 0 false ⟨146,#[3],#[0,1],#[3],#[3],#[[0]],#[[0]]⟩)),(.split ⟨#[2,1],_ordsources43_h44,_ordsources43_h51,#[[143],[144]],_ordsources43_h46,_ordsources43_h52,_ordsources43_h53⟩ 3 (.singletons #[1,0]) (.column 471 0 false ⟨146,_ordsources43_h44,_ordsources43_h49,_ordsources43_h50,_ordsources43_h50,_ordsources43_h46,_ordsources43_h46⟩)),1,_ordsources43_h54,_ordsources43_h54⟩ ⟨(.split ⟨_ordsources43_h44,#[3],_ordsources43_h45,_ordsources43_h46,#[[143]],_ordsources43_h47,_ordsources43_h48⟩ 89202980794122492566142873090593446023921660 (.column 471 0 false ⟨146,_ordsources43_h44,_ordsources43_h49,_ordsources43_h50,_ordsources43_h50,_ordsources43_h46,_ordsources43_h46⟩) (.column 9 0 false ⟨146,#[3],#[0,1],#[3],#[3],#[[0]],#[[0]]⟩)),(.column 469 0 false ⟨146,_ordsources43_h55,_ordsources43_h56,_ordsources43_h55,_ordsources43_h55,_ordsources43_h57,_ordsources43_h57⟩),44601490397061246283071436545296723011960833,_ordsources43_h58,_ordsources43_h59⟩ ⟨(.split ⟨_ordsources43_h44,#[3],_ordsources43_h45,_ordsources43_h46,#[[143]],_ordsources43_h47,_ordsources43_h48⟩ 89202980794122492566142873090593446023921660 (.column 471 0 false ⟨146,_ordsources43_h44,_ordsources43_h49,_ordsources43_h50,_ordsources43_h50,_ordsources43_h46,_ordsources43_h46⟩) (.column 9 0 false ⟨146,#[3],#[0,1],#[3],#[3],#[[0]],#[[0]]⟩)),(.split ⟨_ordsources43_h60,#[3],_ordsources43_h61,_ordsources43_h62,#[[144]],_ordsources43_h63,_ordsources43_h64⟩ 89202980794122492566142873090593446023921660 (.singletons _ordsources43_h65) (.column 9 0 false ⟨146,#[3],#[0,1],#[3],#[3],#[[0]],#[[0]]⟩)),44601490397061246283071436545296723011960832,_ordsources43_h58,_ordsources43_h59⟩ ⟨(.split ⟨_ordsources43_h60,#[3],_ordsources43_h61,_ordsources43_h62,#[[144]],_ordsources43_h63,_ordsources43_h64⟩ 89202980794122492566142873090593446023921660 (.singletons _ordsources43_h65) (.column 9 0 false ⟨146,#[3],#[0,1],#[3],#[3],#[[0]],#[[0]]⟩)),(.singletons _ordsources43_h66),1,_ordsources43_h67,_ordsources43_h67⟩ (.trim ⟨(.split ⟨_ordsources43_h60,#[3],_ordsources43_h61,_ordsources43_h62,#[[144]],_ordsources43_h63,_ordsources43_h64⟩ 89202980794122492566142873090593446023921660 (.singletons _ordsources43_h65) (.column 9 0 false ⟨146,#[3],#[0,1],#[3],#[3],#[[0]],#[[0]]⟩)),(.singletons _ordsources43_h66),1,_ordsources43_h67,_ordsources43_h67⟩ ⟨(.column 9 0 false ⟨146,#[3],#[0,1],#[3],#[3],#[[0]],#[[0]]⟩),(.singletons #[1,0]),1,#[[0,1],[1]],#[[0,1],[1]]⟩ ⟨_ordsources43_h61,#[3],1,0,#[[144]],[]⟩ (.column 390 0 false ⟨⟨146,#[3],#[0,1],#[3],#[3],#[[0]],#[[0]]⟩,1,1,1,[],[]⟩)) _ordsources43_h58 _ordsources43_h59)
+theorem ordSrc433_ok : ordSrc433.check ordTable = true := ordCheck_of_fast ordSrc433 (by decide +kernel)
+
+end MartonPFR.CertInner
